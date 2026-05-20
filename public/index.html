@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SourceAsia Backend Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>SourceAsia Backend UI</h1>
+    <p>Interact with the rate limiter and product API directly from the browser.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Rate Limit Request</h2>
+      <form id="request-form">
+        <label>User ID<input type="text" id="request-user-id" placeholder="user-123" required /></label>
+        <label>Payload<textarea id="request-payload" placeholder='{"action":"process"}' rows="4" required></textarea></label>
+        <button type="submit">Submit Request</button>
+      </form>
+      <pre id="request-result">Ready.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Rate Limit Stats</h2>
+      <button id="stats-button">Refresh Stats</button>
+      <pre id="stats-result">No data yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Create Product</h2>
+      <form id="product-form">
+        <label>Name<input type="text" id="product-name" placeholder="Widget A" required /></label>
+        <label>SKU<input type="text" id="product-sku" placeholder="SKU-001" required /></label>
+        <label>Image URLs (comma-separated)<input type="text" id="product-image-urls" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg" /></label>
+        <label>Video URLs (comma-separated)<input type="text" id="product-video-urls" placeholder="https://example.com/video1.mp4" /></label>
+        <button type="submit">Create Product</button>
+      </form>
+      <pre id="product-result">Ready.</pre>
+    </section>
+
+    <section class="card">
+      <h2>List Products</h2>
+      <form id="list-form">
+        <label>Limit<input type="number" id="list-limit" value="10" min="1" max="100" /></label>
+        <label>Offset<input type="number" id="list-offset" value="0" min="0" /></label>
+        <button type="submit">List Products</button>
+      </form>
+      <pre id="product-list-result">No data yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Product Detail</h2>
+      <form id="detail-form">
+        <label>Product ID<input type="text" id="detail-id" placeholder="prod_1" required /></label>
+        <button type="submit">Get Product</button>
+      </form>
+      <pre id="product-detail-result">No data yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Add Media</h2>
+      <form id="media-form">
+        <label>Product ID<input type="text" id="media-id" placeholder="prod_1" required /></label>
+        <label>Image URLs (comma-separated)<input type="text" id="media-image-urls" placeholder="https://example.com/img3.jpg" /></label>
+        <label>Video URLs (comma-separated)<input type="text" id="media-video-urls" placeholder="https://example.com/video2.mp4" /></label>
+        <button type="submit">Add Media</button>
+      </form>
+      <pre id="product-media-result">No data yet.</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
